@@ -1,0 +1,204 @@
+# Valentine
+Will you be my valentine? 🙂💝
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        color: #ff3366;
+        margin-bottom: 20px;
+        animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+    }
+
+    img {
+        width: 250px;
+        max-width: 90%;
+        border-radius: 20px;
+        margin-bottom: 25px;
+    }
+
+    .buttons {
+        position: relative;
+        width: 100%;
+        height: 100px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        position: absolute;
+        transition: all 0.25s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        left: 25%;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #ccc;
+        color: black;
+        right: 25%;
+    }
+
+    .celebrate-text {
+        font-size: 26px;
+        color: #ff0066;
+        animation: pop 0.5s ease forwards;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Will you be my Valentine? 💖</h1>
+
+    <!-- Replace with your own downloaded GIFs if you want -->
+    <img id="mainGif"
+         src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+         alt="Begging puppy">
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💝</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const gif = document.getElementById("mainGif");
+    const question = document.getElementById("question");
+
+    let attempts = 0;
+
+    function moveNoButton() {
+        attempts++;
+
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth - 20;
+        const maxY = window.innerHeight - btnHeight - 20;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        if (attempts === 3) {
+            noBtn.innerText = "Are you sure? 🥺";
+        }
+
+        if (attempts === 6) {
+            noBtn.style.transform = "scale(0.7)";
+        }
+
+        if (attempts >= 8) {
+            noBtn.style.display = "none";
+        }
+    }
+
+    // Desktop hover
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // Mobile touch
+    noBtn.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", function() {
+        question.innerText = "YAYYYY!! You just made me the happiest person alive 💕";
+        question.classList.add("celebrate-text");
+
+        gif.src = "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+
+        launchConfetti();
+    });
+
+    function launchConfetti() {
+        for (let i = 0; i < 120; i++) {
+            const confetti = document.createElement("div");
+            confetti.style.position = "fixed";
+            confetti.style.width = "8px";
+            confetti.style.height = "8px";
+            confetti.style.background =
+                "hsl(" + Math.random() * 360 + ",100%,50%)";
+            confetti.style.left =
+                Math.random() * window.innerWidth + "px";
+            confetti.style.top = "-10px";
+            confetti.style.borderRadius = "50%";
+            confetti.style.zIndex = 9999;
+            document.body.appendChild(confetti);
+
+            const speed = Math.random() * 3 + 2;
+
+            const fall = setInterval(() => {
+                confetti.style.top =
+                    parseFloat(confetti.style.top) + speed + "px";
+
+                if (parseFloat(confetti.style.top) >
+                    window.innerHeight) {
+                    confetti.remove();
+                    clearInterval(fall);
+                }
+            }, 20);
+        }
+    }
+</script>
+
+</body>
+</html>
